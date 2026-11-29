@@ -52,10 +52,10 @@ Para um projeto intensivo de **4 semanas**, adotamos **4 Sprints de 1 semana** (
 ### 2.2 Roteiro Detalhado de Cerimônias por Semana
 
 #### 🗓️ Semana 1 — Fundação, Geração de Logs, Modelagem LGMS e SQLite
-* **Sprint Planning 1 (Seg, Dia 1):**
+* **Sprint Planning 1 (Ter, Dia 3):**
   * **Pauta:** Alinhamento do PRD, configuração do workspace `Mãos na tech` no Linear, definição do schema LGMS e seleção das tasks `SEC-01` a `SEC-04`.
   * **Meta da Sprint 1:** Ter o gerador de `logs_simulados.jsonl` funcional, o parser/modelagem LGMS validado e a camada de persistência SQLite criada.
-* **Daily Scrum (Ter-Sex, Dias 2 a 5):**
+* **Daily Scrum (Ter-Sex, Dias 3 a 5):**
   * Foco em destravar o formato dos eventos JSONL e garantir que os campos necessários para Z-Score, Isolation Forest e Regras CloudTrail estejam presentes no schema LGMS.
 * **Refinement 1 (Qua, Dia 3):**
   * Revisão dos hiperparâmetros e features que o Cientista de Dados e o SecOps Analyst usarão na Semana 2 (`SEC-05` a `SEC-08`).
@@ -65,40 +65,40 @@ Para um projeto intensivo de **4 semanas**, adotamos **4 Sprints de 1 semana** (
   * Avaliação do setup inicial de ambiente Python, padrões de branch/PR e clareza das tasks no Linear.
 
 #### 🗓️ Semana 2 — Motor de Detecção (`secops_core`): Z-Score, Isolation Forest e Regras CloudTrail
-* **Sprint Planning 2 (Seg, Dia 6):**
+* **Sprint Planning 2 (ter, Dia 10):**
   * **Pauta:** Planejamento da construção do núcleo analítico `secops_core` (`SEC-05` a `SEC-08`).
   * **Meta da Sprint 2:** Detectar anomalias nos logs simulados combinando Z-Score, Isolation Forest e Regras CloudTrail, gravando os scores e flags de alerta no SQLite.
-* **Daily Scrum (Ter-Sex, Dias 7 a 10):**
+* **Daily Scrum (Ter-Sex, Dia 12 ):**
   * Sincronização sobre normalização de scores entre os 3 detectores (estatístico, ML e regras) e calibração de falsos positivos.
-* **Refinement 2 (Qua, Dia 8):**
+* **Refinement 2 (sext, 13):**
   * Definição do contrato de prompt Jinja2 para o Ollama e dos endpoints da FastAPI para a Semana 3 (`SEC-09` a `SEC-12`).
-* **Sprint Review 2 (Sex, Dia 10):**
+* **Sprint Review 2 (Sex, Dia 13):**
   * **Demo:** Execução do pipeline `secops_core` sobre `logs_simulados.jsonl`, exibindo no terminal e no SQLite quais eventos foram marcados por Z-Score, Isolation Forest e Regras CloudTrail.
-* **Sprint Retrospective 2 (Sex, Dia 10):**
+* **Sprint Retrospective 2 (Sex, Dia 13):**
   * Ajustes de performance na detecção e revisão da qualidade dos testes unitários do fim do *Cycle 1*.
 
 #### 🗓️ Semana 3 — Explicações via IA Local (Ollama/Jinja2) e API REST (FastAPI)
-* **Sprint Planning 3 (Seg, Dia 11):**
+* **Sprint Planning 3 (Seg, Dia 16):**
   * **Pauta:** Seleção das tasks de integração com LLM local e exposição via FastAPI (`SEC-09` a `SEC-12`).
   * **Meta da Sprint 3:** Gerar explicações em linguagem simples para cada anomalia via Ollama/Jinja2, persistir no SQLite e expor todos os dados e métricas via FastAPI documentada (Swagger/OpenAPI).
-* **Daily Scrum (Ter-Sex, Dias 12 a 15):**
+* **Daily Scrum (Ter-Sex, Dia 18):**
   * Acompanhamento de latência/timeout do Ollama local, fallback caso o serviço Ollama esteja offline e validação dos contratos Pydantic na FastAPI.
-* **Refinement 3 (Qua, Dia 13):**
+* **Refinement 3 (Qua, Dia 20):**
   * Detalhamento dos componentes visuais e filtros do dashboard Streamlit e checklist de entrega final da Semana 4 (`SEC-13` a `SEC-16`).
-* **Sprint Review 3 (Sex, Dia 15):**
+* **Sprint Review 3 (Sex, Dia 20):**
   * **Demo:** Chamadas ao vivo nos endpoints da FastAPI (`/logs`, `/anomalies`, `/stats`, `/analyze`) retornando anomalias detectadas e explicadas em português claro pelo Ollama.
-* **Sprint Retrospective 3 (Sex, Dia 15):**
+* **Sprint Retrospective 3 (Sex, Dia 20):**
   * Análise da qualidade dos prompts Jinja2 e preparação para a reta final de integração com o frontend.
 
 #### 🗓️ Semana 4 — Painel Streamlit, Integração Ponta a Ponta, Testes e Entrega Final
-* **Sprint Planning 4 (Seg, Dia 16):**
+* **Sprint Planning 4 (Seg, Dia 23):**
   * **Pauta:** Seleção das tasks de visualização Streamlit, orquestração completa e documentação final (`SEC-13` a `SEC-16`).
   * **Meta da Sprint 4:** Entregar o painel interativo em Streamlit consumindo a FastAPI, com fluxo ponta a ponta automatizado, testes validados e documentação pronta para apresentação Mãos na Tech.
-* **Daily Scrum (Ter-Sex, Dias 17 a 20):**
+* **Daily Scrum (Ter-Sex, Dia 25):**
   * Foco em UX do painel Streamlit, responsividade dos gráficos, testes de integração e checklist de segurança/custo zero.
-* **Sprint Review 4 / Demo Final (Sex, Dia 20):**
+* **Sprint Review 4 / Demo Final (Sex, Dia 27):**
   * **Demo Oficial:** Apresentação completa do fluxo: Geração de `logs_simulados.jsonl` ➔ Detecção híbrida (`secops_core`) ➔ Explicação via IA Local (`Ollama/Jinja2`) ➔ Persistência `SQLite` ➔ API `FastAPI` ➔ Dashboard `Streamlit`.
-* **Sprint Retrospective Final (Sex, Dia 20):**
+* **Sprint Retrospective Final seg, Dia 30):**
   * Consolidação das lições aprendidas do projeto, celebração das entregas e fechamento do projeto no Linear.
 
 ---
