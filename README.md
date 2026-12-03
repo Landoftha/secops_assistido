@@ -28,6 +28,24 @@ flowchart LR
 
 ---
 
+## 📸 Evidências
+
+**Visão executiva** — KPIs, série temporal de eventos normais x anômalos e status do motor de IA:
+
+![Painel Streamlit — visão executiva](docs/img/painel-executivo.png)
+
+**Investigação de alertas** — scores dos três detectores, regra CloudTrail violada e explicação em português simples:
+
+![Painel Streamlit — investigação de alertas](docs/img/painel-investigacao.png)
+
+**API REST documentada** (Swagger em `/docs`):
+
+![FastAPI — Swagger](docs/img/swagger.png)
+
+Na base de demonstração (1.500 eventos, 90 ataques injetados em 6 cenários), o pipeline sinaliza os 90 ataques e nenhum evento normal. A suíte tem 24 testes automatizados cobrindo as 4 camadas.
+
+---
+
 ## 🚀 2. Guia Rápido de Execução Local em Menos de 5 Minutos (Custo Zero)
 
 ### Passo 1: Instalar dependências
@@ -70,15 +88,16 @@ python -m pytest -v
 
 ---
 
-## 👥 3. Contribuição por Papel na Equipe (Mãos na Tech)
+## 👤 3. Meu Papel: Gestão do Squad e Arquitetura da Solução
 
-| Papel | Entregas Técnicas Construídas no Repositório |
+Atuei como **Scrum Master e arquiteta do projeto**: desenhei a solução, escrevi as tasks e conduzi o squad de 4 integrantes, que implementou a solução a partir delas. Este repositório é a minha solução de referência, que valida a arquitetura de ponta a ponta.
+
+| Frente | O que entreguei |
 | :--- | :--- |
-| **Arquiteto de Solução / Tech Lead** | Arquitetura modular `secops_core`, modelo canônico LGMS ([`secops_core/lgms.py`](secops_core/lgms.py)), modelagem SQLite ([`secops_core/db.py`](secops_core/db.py)) e orquestração em [`secops_core/pipeline.py`](secops_core/pipeline.py). |
-| **Cloud Practitioner / SecOps Analyst** | Calibração de cenários de ataque realistas em [`secops_core/generator.py`](secops_core/generator.py) e motor de 6 regras determinísticas AWS CloudTrail em [`secops_core/detectors/cloudtrail_rules.py`](secops_core/detectors/cloudtrail_rules.py). |
-| **Cientista de Dados** | Engenharia de 16 features temporais/comportamentais, detector estatístico [`secops_core/detectors/zscore_detector.py`](secops_core/detectors/zscore_detector.py) e detector não supervisionado [`secops_core/detectors/isolation_forest.py`](secops_core/detectors/isolation_forest.py). |
-| **Backend Developer** | Integração com IA local e Fallback Jinja2 ([`secops_core/explainer/ollama_client.py`](secops_core/explainer/ollama_client.py)) e API REST completa em [`api/main.py`](api/main.py) / [`api/schemas.py`](api/schemas.py). |
-| **Infraestrutura / Frontend Developer** | Dashboard executivo e investigativo em [`dashboard/app.py`](dashboard/app.py), configuração de ambiente ([`.env.example`](.env.example), [`pyproject.toml`](pyproject.toml)) e testes automatizados em [`tests/`](tests/). |
+| **Arquitetura** | Desenho das 4 camadas (origem, detecção, persistência, API e painel), a detecção híbrida com três detectores e fusão de severidade, a IA local com fallback e a escolha da stack de custo zero. |
+| **Tasks e backlog** | 16 tarefas de desenvolvimento no Linear (MAO-6 a MAO-24), cada uma com contexto, escopo e critérios de aceite, também usadas como roteiro para a IA no Orca ([`PLANEJAMENTO_SCRUM_MAOS_NA_TECH.md`](PLANEJAMENTO_SCRUM_MAOS_NA_TECH.md)). |
+| **Gestão do squad** | 4 sprints semanais, plannings e dailies, acompanhamento individual do cronograma, relatórios de bugs e suporte de ferramentas (Git, Orca e IA). O squad entregou 4 soluções completas. |
+| **Solução de referência e qualidade** | Implementação completa deste repositório e revisão pelos critérios de aceite: 10 problemas encontrados e corrigidos, cada um com teste de regressão (24 testes no total). |
 
 ---
 
@@ -87,12 +106,10 @@ python -m pytest -v
 - [x] **1. O problema que a solução resolve está claro e documentado?** Sim — detecção híbrida e explicação acessível de anomalias de segurança em logs de infraestrutura sem custos de nuvem ou de APIs pagas.
 - [x] **2. As permissões seguem o princípio do menor privilégio?** Sim — execução 100% local restrita ao diretório do projeto, banco SQLite local sem exposição externa e regras que auditam violações de privilégio (`RULE_IAM_PRIVILEGE_ESCALATION`, `RULE_ROOT_ACTIVITY`).
 - [x] **3. O custo estimado é zero (Free Tier / Local)?** Sim — R$ 0,00 / US$ 0,00 (Python + SQLite + Scikit-Learn + Ollama/Jinja2 + FastAPI + Streamlit locais).
-- [x] **4. A contribuição de cada papel da equipe está registrada?** Sim — documentada na Seção 3 deste README e no backlog detalhado em [`PLANEJAMENTO_SCRUM_MAOS_NA_TECH.md`](PLANEJAMENTO_SCRUM_MAOS_NA_TECH.md).
+- [x] **4. A contribuição de cada papel da equipe está registrada?** Sim — o meu papel de gestão e arquitetura está na Seção 3; os papéis do squad e o backlog estão em [`PLANEJAMENTO_SCRUM_MAOS_NA_TECH.md`](PLANEJAMENTO_SCRUM_MAOS_NA_TECH.md).
 - [x] **5. Qualquer pessoa consegue reproduzir o projeto seguindo o README?** Sim — guia passo a passo validado em menos de 5 minutos com testes automatizados (`python -m pytest -v`).
 
 ---
 
 ## 📂 Materiais Adicionais do Repositório
-* 📋 **[PLANEJAMENTO_SCRUM_MAOS_NA_TECH.md](PLANEJAMENTO_SCRUM_MAOS_NA_TECH.md)**: Planejamento Scrum de 4 semanas, cerimônias e especificação completa das 16 tasks (`SEC-01` a `SEC-16`).
-* 📕 **[Tutorial_Orca_Linear_MCP.pdf](Tutorial_Orca_Linear_MCP.pdf)** & **[TUTORIAL_ORCA_LINEAR_MCP.md](TUTORIAL_ORCA_LINEAR_MCP.md)**: Manual técnico de orquestração Orca + Linear + GitHub via MCP.
-* 🌐 **[index.html](index.html)**: Página interativa da documentação.
+* 📋 **[PLANEJAMENTO_SCRUM_MAOS_NA_TECH.md](PLANEJAMENTO_SCRUM_MAOS_NA_TECH.md)**: Planejamento Scrum de 4 semanas, cerimônias e especificação completa das 16 tasks (`SEC-01` a `SEC-16`, no Linear como `MAO-6` a `MAO-24`).
